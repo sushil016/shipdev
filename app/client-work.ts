@@ -1,4 +1,17 @@
-export const clientWork = [
+type ClientProject = {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  url: string;
+  caseStudy?: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+export const clientWork: ClientProject[] = [
   {
     id: "jain-and-iyer",
     title: "Jain & Iyer",
@@ -32,5 +45,27 @@ export const clientWork = [
     width: 1440,
     height: 930,
     alt: "Robomaniac homepage showcasing robotics and coding education",
+  },
+  {
+    id: "vidyam-tutoring",
+    title: "Vidyam Tutoring",
+    category: "Website · Online education",
+    description: "A tutoring website where families can explore subjects, compare lesson options and request a demo for one-to-one online learning.",
+    url: "https://www.vidyamtutoring.com/",
+    image: "/work/vidyam.webp",
+    width: 1440,
+    height: 930,
+    alt: "Vidyam Tutoring homepage introducing its one-to-one online lessons",
+  },
+  {
+    id: "albumo",
+    title: "Albumo",
+    category: "E-commerce · Personalised photo books",
+    description: "A storefront for personalised travel photo books, wedding albums and everyday memories, with collections organised by destination and occasion.",
+    url: "https://www.albumo.in/",
+    image: "/work/albumo.webp",
+    width: 1440,
+    height: 930,
+    alt: "Albumo homepage featuring personalised photo books and albums",
   },
 ];

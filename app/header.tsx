@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Arrow, Brand } from "./icons";
 import { serviceSpecs } from "./service-specs";
 import { ServiceDiagram } from "./service-diagram";
+import { ThemeToggle } from "./theme-toggle";
 
 const featured = ["web", "custom-software", "product-brand", "search-growth", "mobile-apps"] as const;
 
@@ -94,7 +95,7 @@ export function Header() {
         {[["Industries", "industries"], ["Process", "process"], ["About", "about"]].map(([label, id]) =>
           <a key={id} href={`#${id}`} onClick={close}>{label}</a>)}
         <a className="mobile-inquiry" href="#contact" onClick={close}>Start a project <Arrow /></a>
-      </nav><a className="button header-cta" href="#contact" onClick={close}><span>Start a project</span> <Arrow /></a>
+      </nav><div className="header-actions"><ThemeToggle /><a className="button header-cta" href="#contact" onClick={close}><span>Start a project</span> <Arrow /></a></div>
     </div>
   </header>;
 }

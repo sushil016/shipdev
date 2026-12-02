@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./studio.css";
+import "./theme.css";
 
 const bricolage = localFont({
   src: "./fonts/bricolage-grotesque.woff2",
@@ -32,7 +33,10 @@ export const viewport: Viewport = { themeColor: "#0e0f10" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-type="service">
+    <html lang="en" data-type="service" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var t;try{t=localStorage.getItem('shipdev-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()` }} />
+      </head>
       <body className={bricolage.variable}>{children}</body>
     </html>
   );

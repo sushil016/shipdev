@@ -1,0 +1,73 @@
+.header-actions {display:flex;align-items:center;gap:.65rem}
+.theme-toggle {display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink)}
+.theme-toggle:hover {border-color:currentColor}
+.theme-toggle>span {display:grid;place-items:center}
+.theme-toggle .theme-to-dark {display:none}
+[data-theme="light"] .theme-toggle .theme-to-light {display:none}
+[data-theme="light"] .theme-toggle .theme-to-dark {display:grid}
+.sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+[data-theme="light"] {
+  color-scheme:light;
+  --ink:#1c241e;
+  --coal:#f7f8f3;
+  --panel:#edf0e9;
+  --muted:#505b50;
+  --line:#c8d0c5;
+  --lime:#356522;
+  --green:#356522;
+}
+[data-theme="light"] .site-header {color:var(--ink);background:var(--coal)}
+[data-theme="light"] .site-header::before {background:rgb(247 248 243 / 94%)}
+[data-theme="light"] .site-nav {background:var(--coal)}
+[data-theme="light"] .brand-mark {color:#b6ef73}
+[data-theme="light"] .button {--button-fill:#d0ff71;color:#172310}
+[data-theme="light"] .glass-button {--button-fill:#e1e7dc;color:#22311e}
+[data-theme="light"] .service-toggle sup {background:#d0ff71;color:#172310}
+[data-theme="light"] .hero .button {--button-fill:#1c241e;color:white}
+[data-theme="light"] .hero .glass-button {--button-fill:white;color:#232b22}
+[data-theme="light"] .hero .eyebrow {color:#354438}
+[data-theme="light"] .mega-body {background:#eff2ec;border-color:#c8d0c5;box-shadow:0 18px 42px #1d321b24}
+@supports(backdrop-filter:blur(1px)) {
+  [data-theme="light"] .mega-body {background:rgb(247 249 242 / 94%)}
+}
+[data-theme="light"] .mega-links span,[data-theme="light"] .mega-feature span {color:var(--muted)}
+[data-theme="light"] .mega-glass-highlight {background:linear-gradient(140deg,#c5d8b966,#e4ebdf80);border-color:#9db59080;box-shadow:inset 0 1px #fff}
+[data-theme="light"] .mega-feature {background:#e2e9dc}
+[data-theme="light"] .media-slot {background:#e1e7dd}
+[data-theme="light"] .service-diagram {--lime:#c9f283}
+[data-theme="light"] .filters button {border-color:var(--line)}
+[data-theme="light"] .filters button[aria-pressed=true] {background:#d0ff71;color:#172310}
+[data-theme="light"] .show-all {background:var(--panel);color:var(--ink)}
+[data-theme="light"] .disclosure-icon {background:#dce4d5;color:#24391c}
+[data-theme="light"] [data-expanded="true"] .disclosure-icon {background:#d0ff71;color:#24391c}
+[data-theme="light"] .tool-chip img {filter:none}
+[data-theme="light"] .contact-options a,[data-theme="light"] .team-profile {border-color:var(--line)}
+[data-theme="light"] .cookie-banner {background:#f7f8f3;border-color:var(--line);box-shadow:0 14px 52px #15241126}
+[data-theme="light"] .cookie-actions .cookie-allow {background:#d0ff71;color:#172310;border-color:#83a863}
+[data-theme="light"] .phase-media {
+  background:radial-gradient(ellipse at center,#a8cf7c26,transparent 70%),#e1e8db;
+  border-color:#c9d3c1;
+}
+[data-theme="light"] .phase-media .phase-number {color:#44563c}
+[data-theme="light"] .phase-surface {fill:#f7faf3;stroke:#7b9270}
+[data-theme="light"] .phase-surface-back {fill:#d5e2cb;stroke:#819775}
+[data-theme="light"] .phase-dark,[data-theme="light"] .phase-inset {fill:#e3eddc;stroke:#7b9270}
+[data-theme="light"] .phase-line {stroke:#65795b}
+[data-theme="light"] .phase-pointer {fill:#356522;stroke:#294620}
+.studio-footer {
+  --ink:#f5f5f5;--coal:#0e0f11;--panel:#1a1b1e;
+  --lime:#d0ff71;--muted:#b2b3b3;--line:#37383a;
+  color-scheme:dark;
+}
+@media(max-width:880px) {
+  .header-inner {gap:.5rem}
+  .header-inner>.menu-toggle {margin-left:auto}
+}
+@media(max-width:380px) {
+  .header-inner .brand {font-size:1rem;gap:.35rem}
+  .header-inner .brand-mark {width:26px;height:26px}
+  .header-inner>.menu-toggle {padding-inline:.7rem}
+}
+@media(prefers-reduced-transparency:reduce) {
+  [data-theme="light"] .mega-body {background:#eff2ec;backdrop-filter:none}
+}
