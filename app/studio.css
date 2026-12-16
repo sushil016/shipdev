@@ -8,12 +8,20 @@
 }
 .hero-visual {
   position:absolute;grid-area:auto;inset:0;z-index:-1;margin:0;border-radius:0;
-  background:radial-gradient(ellipse at 76% 43%,#ddf1b7 0%,transparent 45%),linear-gradient(112deg,#fdfcf4 15%,#edf3e3 57%,#e2ecd2);
+  background:radial-gradient(ellipse at 76% 43%,#ddf1b7aa 0%,transparent 45%),linear-gradient(112deg,#fdfcf4d9 15%,#edf3e3cc 57%,#e2ecd2c7),url("/Ship-dev-asset/Creative%20assests/Backgrounds/Salt.png") center / cover no-repeat;
 }
 .hero-visual::after {
-  content:"";position:absolute;right:-3%;top:0;width:54%;height:94%;
-  background:url("/shipdev-light-sculpture.webp") center / contain no-repeat;
+  content:"";position:absolute;z-index:1;right:-3%;top:0;width:54%;height:94%;
+  background:url("/Ship-dev-asset/Creative%20assests/Objects/Browser.png") center / contain no-repeat;
+  animation:brand-object-drift 8s ease-in-out infinite alternate;
 }
+.hero-visual .hero-skater {
+  position:absolute;z-index:2;right:-1.5%;top:18%;width:min(59%,50rem);height:60%;
+  object-fit:contain;object-position:center;filter:drop-shadow(0 1.1rem 1rem #17200c3b);
+  animation:hero-skater-glide 7s ease-in-out infinite alternate;
+}
+@keyframes brand-object-drift {to {transform:translate3d(0,-.6rem,0) rotate(-1deg)}}
+@keyframes hero-skater-glide {to {transform:translate3d(-.35rem,-.5rem,0) rotate(-.5deg)}}
 .hero-copy {max-width:100%;padding:clamp(3.2rem,6.5vw,7rem) 0 clamp(2rem,4.2vw,4.5rem)}
 .hero h1 {font-size:clamp(3rem,6vw,6.9rem);line-height:1.02;letter-spacing:-.065em}
 .hero h1 span,.hero .eyebrow {padding:0;background:none}
@@ -121,6 +129,7 @@
   .hero h1 br {display:none}
   .hero-copy>p:not(.eyebrow) {max-width:30ch}
   .hero-visual::after {width:42%;height:12rem;top:auto;bottom:28%;right:-10%;opacity:.32;mask-image:linear-gradient(to right,transparent,#000 42%)}
+  .hero-visual .hero-skater {width:64%;height:31%;top:auto;right:-5%;bottom:23%;opacity:.86}
   .hero-terms {padding-bottom:1.65rem;gap:.6rem}
   .hero-terms>div {padding-left:.5rem}
   .hero-strip {justify-content:flex-start}
@@ -330,6 +339,13 @@
     radial-gradient(#ffffff15 .65px, transparent .85px) center / 13px 13px,
     #242628;
 }
+.phase-media::before {
+  content:"";position:absolute;z-index:0;inset:0;pointer-events:none;opacity:.2;
+  background:url("/Ship-dev-asset/Creative%20assests/Trails/Lime/SVG/Lift.svg") center / 115% auto no-repeat;
+  animation:phase-trail-drift 9s ease-in-out infinite alternate;
+}
+.phase-media svg {position:relative;z-index:1}
+@keyframes phase-trail-drift {to {transform:translateX(2.5%) scale(1.03);opacity:.32}}
 
 .phase-media .phase-number {
   position: absolute;
@@ -479,4 +495,133 @@
 @media (max-width:880px) {
   .service-diagram {flex:none;height:7rem;margin-top:.4rem}
   .service-diagram svg {width:auto;height:100%;max-width:100%;margin-inline:auto}
+}
+
+@media (max-width:380px) {
+  .header-inner .brand-lockup {width:6.2rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-visual::after {animation:none}
+  .phase-media::before {animation:none}
+}
+
+/* Brand kit applications: tactile service stickers, forest field, and an editorial guide page. */
+.service-description {display:grid;grid-template-columns:minmax(0,1fr) clamp(6rem,13vw,11rem);align-items:center;gap:clamp(1rem,3vw,3rem);max-width:70rem}
+.service-description-copy {min-width:0}
+.service-sticker {width:100%;height:auto;max-height:9.5rem;object-fit:contain;filter:drop-shadow(0 13px 18px #0002);transition:transform .5s var(--ease)}
+.service-entry[open] .service-sticker {animation:service-sticker-in .6s var(--ease) both}
+@keyframes service-sticker-in {from {opacity:0;transform:translateY(.55rem) rotate(4deg) scale(.92)}}
+.service-page-link {display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;color:var(--lime);font-size:.95rem}
+.service-page-link .arrow {width:1rem;transition:transform .25s var(--ease)}
+.service-page-link:hover .arrow {transform:translate(.15rem,-.15rem)}
+#contact {
+  --ink:#f5f5f5;--muted:#e1e8e3;--line:#ffffff40;--lime:#9fdc3f;
+  color:var(--ink);position:relative;isolation:isolate;overflow:hidden;
+  border-radius:clamp(1.4rem,3vw,2.5rem);
+  background:linear-gradient(105deg,#09251ff0 0%,#0b3830d9 58%,#09251fbf 100%),url("/Ship-dev-asset/Creative%20assests/Backgrounds/Forest.png") center / cover no-repeat;
+}
+#contact .section-head>p:last-child {color:var(--muted)}
+#contact .contact-options a {border-color:#ffffff50;background:#ffffff0a;backdrop-filter:blur(14px)}
+#contact .contact-options a:hover {background:#ffffff16;border-color:#9fdc3f}
+#contact .contact-options p {color:#d5e2dc}
+
+.brand-service-page {padding-bottom:clamp(3rem,7vw,7rem)}
+.brand-service-hero {
+  position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;
+  width:min(calc(100% - 2 * var(--gutter)),96rem);min-height:clamp(34rem,62vw,48rem);margin:clamp(1rem,2.5vw,2.5rem) auto 0;
+  padding:clamp(2rem,7vw,7rem);border-radius:clamp(1.4rem,3vw,2.8rem);color:#171717;
+  background:linear-gradient(105deg,#f8f9f1f2 0%,#f8f9f1d9 43%,#eff4e2a8 100%),url("/Ship-dev-asset/Creative%20assests/Backgrounds/Lime.png") center / cover no-repeat;
+}
+.brand-service-hero-copy {position:relative;z-index:2;max-width:49rem}
+.brand-service-hero h1 {max-width:10ch;font-size:clamp(3.5rem,8vw,8rem);line-height:.98;letter-spacing:-.055em}
+.brand-service-hero h1 em {font-style:normal;color:#4c6b42}
+.brand-service-hero-copy>p:not(.eyebrow) {max-width:43ch;margin-top:1.4rem;color:#455045;font-size:clamp(1.05rem,1.5vw,1.25rem)}
+.brand-service-hero-copy .button {margin-top:1.6rem}
+.brand-service-hero .eyebrow {color:#314c31}
+.brand-service-art {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.brand-service-swatches {position:absolute;width:clamp(17rem,34vw,34rem);right:5%;top:12%;animation:brand-sticker-float 7s ease-in-out infinite alternate}
+.brand-service-pointer {position:absolute;width:clamp(8rem,17vw,16rem);right:39%;bottom:7%;animation:brand-sticker-float 6s .2s ease-in-out infinite alternate-reverse}
+@keyframes brand-sticker-float {to {transform:translateY(-.75rem) rotate(-3deg)}}
+.brand-service-intro {display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:start;padding-block:clamp(5rem,9vw,9rem)}
+.brand-service-intro h2,.brand-service-section-head h2,.brand-guide-copy h2,.brand-service-cta h2 {font-size:clamp(2.4rem,5vw,5.3rem)}
+.brand-service-intro>div>p,.brand-service-section-head>p,.brand-guide-copy>p:not(.eyebrow) {max-width:55ch;color:var(--muted);font-size:1.05rem}
+.brand-service-capabilities {display:grid;grid-template-columns:1fr 1fr;gap:.8rem 1.4rem;list-style:none;padding:1.5rem 0 0;margin:1.5rem 0 0;border-top:1px solid var(--line)}
+.brand-service-capabilities li {position:relative;padding-left:1rem;color:var(--ink)}
+.brand-service-capabilities li::before {content:"";position:absolute;left:0;top:.62em;width:.42rem;height:.42rem;border-radius:50%;background:#ff3489}
+.brand-service-section-head {display:grid;grid-template-columns:1fr .7fr;gap:2rem;align-items:end;margin-bottom:2rem}
+.brand-example-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.7rem,1.5vw,1.5rem)}
+.brand-example {min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:1rem;background:var(--panel)}
+.brand-example img {display:block;width:100%;height:auto;aspect-ratio:1122/1120;object-fit:cover;transition:transform .65s var(--ease)}
+@media(hover:hover) {.brand-example:hover img {transform:scale(1.035)}}
+.brand-example figcaption {display:flex;justify-content:space-between;gap:.5rem;padding:.9rem 1rem;color:var(--muted);font-size:.83rem}
+.brand-example figcaption strong {color:var(--ink);font-weight:500}
+.brand-guide-section {display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,6rem);align-items:center;padding-block:clamp(5rem,10vw,10rem)}
+.brand-guide-copy h2 {max-width:10ch}
+.brand-guide-copy>p:not(.eyebrow) {margin-top:1.25rem}
+.brand-guide-copy .button {margin-top:1.5rem}
+.brand-guide-viewer {overflow:hidden;border:1px solid var(--line);border-radius:1.2rem;background:#fff;box-shadow:0 22px 60px #0002}
+.brand-guide-viewer iframe {display:block;width:100%;height:clamp(28rem,58vw,48rem);border:0;background:#fff}
+.brand-guide-fallback {display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem;color:#34472e;background:#f5f7f1;font-size:.9rem}
+.brand-service-cta {display:flex;justify-content:space-between;align-items:center;gap:2rem;padding:clamp(2rem,5vw,5rem);border-radius:2rem;color:#f7fbf5;background:linear-gradient(120deg,#071f1cf0,#0c4039cc),url("/Ship-dev-asset/Creative%20assests/Backgrounds/Forest.png") center / cover no-repeat}
+.brand-service-cta .eyebrow {color:#dce9dd}
+.brand-service-cta h2 {max-width:13ch}
+
+.skater-feature {
+  position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;
+  width:min(calc(100% - 2 * var(--gutter)),96rem);min-height:clamp(25rem,39vw,37rem);
+  margin:clamp(2rem,4vw,4rem) auto;padding:clamp(2rem,5.8vw,5.8rem);
+  border:1px solid #ffffff16;border-radius:clamp(1.5rem,3vw,2.7rem);color:#f4f7f3;
+  background:#171819;
+}
+.skater-feature::before {
+  content:"";position:absolute;z-index:-1;inset:-9% -4%;pointer-events:none;opacity:.22;
+  background:url("/Ship-dev-asset/Creative%20assests/Trails/Fuchsia/SVG/Orbit.svg") center / 100% 100% no-repeat;
+  animation:skater-pattern-flow 16s cubic-bezier(.2,.7,.2,1) infinite alternate;
+}
+.skater-feature-copy {position:relative;z-index:2;max-width:36rem}
+.skater-feature .eyebrow {color:#c6c9c6}
+.skater-feature h2 {font-size:clamp(3rem,6.1vw,6.25rem);line-height:.99;letter-spacing:-.055em}
+.skater-feature h2 em {color:#b8ea62;font-style:normal}
+.skater-feature-copy>p:not(.eyebrow) {max-width:38ch;margin-top:1.2rem;color:#c3c6c4;font-size:clamp(1rem,1.3vw,1.15rem)}
+.skater-feature-link {display:inline-flex;align-items:center;gap:.5rem;margin-top:1.45rem;color:#d0ff71;font-weight:500}
+.skater-feature-link .arrow {transition:transform .3s var(--ease)}
+.skater-feature-link:hover .arrow {transform:translate(.18rem,-.18rem)}
+.skater-feature-art {position:relative;z-index:1;align-self:stretch;display:grid;place-items:center;min-height:20rem;margin-inline:-3rem -5rem;isolation:isolate}
+.skater-feature-art .skater-browser-frame {position:absolute;z-index:0;left:50%;top:50%;display:block;width:min(91%,44rem);height:auto;transform:translate(-50%,-50%) rotate(-5deg);filter:drop-shadow(0 24px 28px #0007);animation:browser-frame-float 8s ease-in-out infinite alternate;transition:filter .55s var(--ease),transform .65s var(--ease)}
+.skater-feature-art .skater-character {position:relative;z-index:1;display:block;width:min(126%,53rem);height:auto;object-fit:contain;object-position:center;filter:drop-shadow(0 22px 24px #0005);animation:skater-float 6s ease-in-out infinite alternate;transition:filter .55s var(--ease),transform .65s var(--ease)}
+.skater-feature:hover .skater-browser-frame {transform:translate(-50%,-50%) rotate(-3deg) scale(1.025);filter:drop-shadow(0 28px 34px #0008)}
+.skater-feature:hover .skater-character {filter:drop-shadow(0 26px 30px #0007)}
+.skater-feature-index {position:absolute;right:2rem;bottom:1.7rem;color:#c3c6c4b5;font-size:.68rem;letter-spacing:.08em}
+@keyframes skater-float {to {transform:translateY(-.55rem) rotate(-.6deg)}}
+@keyframes browser-frame-float {to {transform:translate(-50%,-51.2%) rotate(-4deg)}}
+@keyframes skater-pattern-flow {to {transform:translate3d(-2%,1%,0) scale(1.045);opacity:.55}}
+
+@media(max-width:760px) {
+  .service-description {grid-template-columns:minmax(0,1fr) 5.7rem;gap:.6rem}
+  .service-sticker {max-height:6rem}
+  .brand-service-hero {min-height:38rem;align-items:flex-start;padding:clamp(2rem,8vw,4rem) clamp(1.4rem,6vw,3rem)}
+  .brand-service-hero-copy {max-width:37rem}
+  .brand-service-hero h1 {font-size:clamp(3.4rem,12vw,6rem)}
+  .brand-service-swatches {width:clamp(15rem,53vw,25rem);right:-4%;top:auto;bottom:3%}
+  .brand-service-pointer {width:clamp(7rem,25vw,12rem);right:44%;bottom:7%}
+  .brand-service-intro,.brand-guide-section {grid-template-columns:1fr;gap:1.5rem}
+  .brand-service-section-head {grid-template-columns:1fr;gap:1rem}
+  .brand-example-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brand-guide-viewer iframe {height:70vh;min-height:30rem}
+  .brand-service-cta {align-items:flex-start;flex-direction:column}
+  .skater-feature {grid-template-columns:1fr;min-height:0;padding:clamp(1.6rem,7vw,3rem);gap:.6rem}
+  .skater-feature-art {min-height:clamp(15rem,58vw,23rem);max-height:none;margin:.1rem -1rem 0}
+  .skater-feature-art .skater-browser-frame {width:min(93%,31rem)}
+  .skater-feature-art .skater-character {width:min(124%,39rem)}
+}
+@media(max-width:460px) {
+  .service-description {grid-template-columns:minmax(0,1fr) 4.3rem;gap:.35rem}
+  .service-sticker {max-height:4.7rem}
+  .brand-service-hero {min-height:35rem}
+  .brand-service-capabilities {grid-template-columns:1fr}
+  .skater-feature h2 {font-size:clamp(2.8rem,13vw,4.2rem)}
+  .skater-feature-index {right:1.15rem;bottom:1rem;font-size:.58rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .service-entry[open] .service-sticker,.brand-service-swatches,.brand-service-pointer,.skater-feature::before,.skater-feature-art img {animation:none}
 }

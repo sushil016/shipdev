@@ -18,6 +18,9 @@ const description =
 export const metadata: Metadata = {
   title: "ShipDev Studio — Websites, Apps & Custom Software",
   description,
+  icons: {
+    icon: [{ url: "/Ship-dev-asset/Final%20Logo/Cropped%20logo/icon.png", type: "image/png" }],
+  },
   openGraph: {
     title: "ShipDev Studio — Websites, Apps & Custom Software",
     description,

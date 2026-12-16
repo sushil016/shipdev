@@ -13,6 +13,7 @@ import { clientWork } from "./client-work";
 import { stages, standards } from "./delivery";
 import { ServiceDirectory } from "./service-directory";
 import { TechMarquee } from "./tech-marquee";
+import { SkaterFeature } from "./skater-feature";
 
 const email = "mailto:contact@shipdev.in";
 const call = email + "?subject=Discovery%20call";
@@ -31,7 +32,10 @@ export default function Home() {
     <div id="top" tabIndex={-1} /><a className="skip-link" href="#main-content">Skip to content</a>
     <Header /><MotionSurface><ScrollMotion>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-visual" aria-hidden="true" />
+        <div className="hero-visual" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- Supplied transparent ShipDev mascot layered inside the brand browser frame. */}
+          <img className="hero-skater" src="/shipdev-skater.png" alt="" width="1834" height="858" fetchPriority="high" />
+        </div>
         <div className="hero-copy">
           <p className="eyebrow">Enterprise software engineering</p>
           <h1 id="hero-title"><span>We build the software<br /> your business runs on</span></h1>
@@ -46,6 +50,7 @@ export default function Home() {
         <div className="hero-strip">{["SaaS platforms","Custom software","AI agents & RAG","Robotics software","MVPs in 3–4 weeks","iOS & Android apps","Web platforms","Codebase rescue"].map(tag => <span key={tag}>{tag}</span>)}</div>
       </section>
 
+      <SkaterFeature />
       <ProjectOverview />
       <TechMarquee />
 
@@ -55,9 +60,17 @@ export default function Home() {
         </SectionHeading>
         <ServiceDirectory>{Object.entries(serviceSpecs).map(([id, spec]) =>
           <details key={id} id={`service-${id}`} className="service-entry" name="service-directory">
-            <summary><h3>{spec.title}</h3><Arrow /></summary>
-            <div className="service-description"><p>{spec.copy}</p><ul>{spec.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <summary>
+              {/* eslint-disable-next-line @next/next/no-img-element -- Supplied brand service icon; small SVG keeps the list lightweight. */}
+              <img className="service-brand-icon" src={`/Ship-dev-asset/Creative%20assests/Icons/Lime/SVG/${spec.icon}.svg`} alt="" width="64" height="64" loading="lazy" />
+              <h3>{spec.title}</h3><Arrow />
+            </summary>
+            <div className="service-description"><div className="service-description-copy"><p>{spec.copy}</p><ul>{spec.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
               <div className="chips">{spec.tools.map(tool => <span key={tool}>{tool}</span>)}</div>
+              {id === "product-brand" && <a className="service-page-link" href="/services/brand-design/">Explore brand design <Arrow /></a>}
+            </div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- Supplied transparent 3D brand sticker artwork. */}
+              <img className="service-sticker" src={`/Ship-dev-asset/Creative%20assests/Objects/${spec.sticker}.png`} alt="" width="320" height="240" loading="lazy" decoding="async" />
             </div>
           </details>
         )}</ServiceDirectory>

@@ -18,11 +18,12 @@ export function Arrow({ direction = "up-right" }: { direction?: ArrowDirection }
 export function Brand() {
   return (
     <a className="brand" href="#top" translate="no" aria-label="ShipDev Studio home">
-      <svg className="brand-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="6" fill="currentColor" />
-        <path d="M7.5 19.25h6.25l6.5-6.5H24.5M18.5 19.25h2.75l3.25-3.25M7.5 16l3.25-3.25h2.75" fill="none" stroke="#0e0f11" strokeWidth="1.75" strokeLinecap="square" />
-      </svg>
-      <span>ShipDev<span className="brand-studio"> Studio</span></span>
+      {/* Official lockups: light lettering for the dark theme and dark lettering for light. */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- Brand lockups are supplied SVG artwork with theme variants. */}
+      <img className="brand-lockup brand-lockup-dark" src="/Ship-dev-asset/Final%20Logo/Cropped%20logo/Cropped%20v1-1.svg" alt="" width="343" height="84" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- Brand lockups are supplied SVG artwork with theme variants. */}
+      <img className="brand-lockup brand-lockup-light" src="/Ship-dev-asset/Final%20Logo/Cropped%20logo/Cropped%20v1-2.svg" alt="" width="343" height="84" />
+      <span className="brand-studio">Studio</span>
     </a>
   );
 }
