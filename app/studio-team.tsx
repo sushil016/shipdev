@@ -8,6 +8,7 @@ interface Profile {
   role: string;
   image: string;
   imageSize: number;
+  links: { label: string; href: string }[];
   quote: QuoteParagraph[];
 }
 
@@ -17,6 +18,7 @@ const profiles: Profile[] = [
     role: "Software Developer & Brand Designer",
     image: "/team/vishal-sahani.webp",
     imageSize: 800,
+    links: [{ label: "Website", href: "https://vishal.it.com" }],
     quote: [
       {
         text: "We believe in engineering software that doesn't just get developed, but gets shipped. Every great product is built through a series of deliberate steps — where challenges become solutions and ideas evolve into reality.",
@@ -35,6 +37,10 @@ const profiles: Profile[] = [
     role: "Robotics & Software Developer",
     image: "/team/sushil-sahani.webp",
     imageSize: 960,
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/sushil-sahani-46235527b/" },
+      { label: "Portfolio", href: "https://nopci-portfolio.vercel.app/" },
+    ],
     quote: [
       {
         text: '"I believe great products are not just imagined; they are engineered, tested, challenged, and brought to life through execution.',
@@ -55,7 +61,7 @@ const profiles: Profile[] = [
 export function StudioTeam() {
   return (
     <ul className="team-grid">
-      {profiles.map(({ name, role, image, imageSize, quote }) => (
+      {profiles.map(({ name, role, image, imageSize, links, quote }) => (
         <li className="team-profile" key={name}>
           <div className="team-profile-header">
             <div className="team-portrait media-slot">
@@ -65,6 +71,9 @@ export function StudioTeam() {
             <div className="team-identity">
               <h3>{name}</h3>
               <p className="team-role">{role}</p>
+              <nav className="team-links" aria-label={`${name} links`}>
+                {links.map(({ label, href }) => <a key={label} href={href} target="_blank" rel="noreferrer">{label}<span aria-hidden="true">↗</span></a>)}
+              </nav>
             </div>
           </div>
           <div className="team-quote">
