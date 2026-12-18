@@ -1,3 +1,4 @@
+import { address, email } from "./contact";
 import { CookiePreferences } from "./cookie-preferences";
 import { Arrow, Brand } from "./icons";
 import { LineIcon } from "./project-overview";
@@ -14,7 +15,7 @@ const groups = [
   { title: "Learn", links: [["About","about"],["How we work","process"],["Enterprise standards","standards"],["Technical help","solutions"],["FAQs","faq"]] },
   { title: "Explore", links: [["Home","top"],["Work","work"],["Services","services"],["Industries","industries"],["Contact","contact"]] },
 ];
-const reviewsUrl = "https://www.google.com/maps/search/?api=1&query=ShipDev%20Studio%20shipdev.in";
+const reviewsUrl = "https://www.google.com/maps/search/?api=1&query=ShipDev%20Studio%20shipdevstudio.com";
 
 function GoogleMark() {
   return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -25,7 +26,7 @@ function GoogleMark() {
   </svg>;
 }
 
-export function StudioFooter({ brief, call }: { brief: string; call: string }) {
+export function StudioFooter({ brief, call, home = "" }: { home?: string; brief: string; call: string }) {
   return <footer className="studio-footer"><div className="footer-frame">
     <nav className="social-rail" aria-label="Social profiles">{profiles.map(([label, icon, url]) =>
       <a key={icon} href={url} aria-label={`ShipDev on ${label}`} title={label}>
@@ -38,13 +39,22 @@ export function StudioFooter({ brief, call }: { brief: string; call: string }) {
         <a className="button" href={brief}><span>Start a project</span><Arrow/></a>
         <a className="review-badge" href={reviewsUrl} aria-label="Find ShipDev Studio on Google Maps for reviews"><small>Google reviews</small><span><GoogleMark/><span aria-hidden="true">☆ ☆ ☆ ☆ ☆</span></span></a>
       </div></div>
-      {groups.map(group => <nav key={group.title} aria-label={`Footer ${group.title}`}><h3>{group.title}</h3>{group.links.map(([name,id]) => <a key={id} href={`#${id}`}>{name}{id==="work" && <small className="work-tag">NEW</small>}</a>)}</nav>)}
+      {groups.map(group => <nav key={group.title} aria-label={`Footer ${group.title}`}><h3>{group.title}</h3>{group.links.map(([name,id]) => <a key={id} href={id === "work" ? "/projects" : `${home}#${id}`}>{name}{id==="work" && <small className="work-tag">NEW</small>}</a>)}</nav>)}
       <div className="reach-studio"><h3>Get in touch</h3>
         <a href={call}><LineIcon name="chat"/>Request a call</a>
-        <a href="mailto:contact@shipdev.in"><LineIcon name="mail"/>contact@shipdev.in</a>
+        <a href={email}><LineIcon name="mail"/>{address}</a>
         <a href={brief}><LineIcon name="terminal"/>Send a project brief</a>
       </div>
     </div><div className="footer-statement">Crafting for the web</div>
-    <div className="footer-colophon"><Brand/><span>© ShipDev Studio {new Date().getUTCFullYear()}</span><span>Web design &amp; development</span><span>All rights reserved</span><CookiePreferences /></div></div>
+    <nav className="legal-links" aria-label="Trust and legal">
+      <a href="/trust">Trust &amp; legal <Arrow /></a>
+      <a href="/trust/privacy">Privacy</a>
+      <a href="/trust/cookies">Cookies</a>
+      <a href="/trust/terms">Terms</a>
+      <a href="/trust/refunds">Cancellations &amp; refunds</a>
+      <a href="/trust#contracts">Contracts</a>
+      <a href="/trust/noc">Handover &amp; NOC</a>
+    </nav>
+    <div className="footer-colophon"><Brand home={home}/><span>© ShipDev Studio {new Date().getUTCFullYear()}</span><span>Web design &amp; development</span><span>All rights reserved</span><CookiePreferences /></div></div>
   </div></footer>;
 }

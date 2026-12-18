@@ -61,7 +61,7 @@ export function CookiePreferences() {
         }}
       >
         <h2 id="cookie-heading">Cookie preferences</h2>
-        <p>We save your cookie choice on this device. ShipDev Studio currently uses no optional analytics or advertising cookies.</p>
+        <p>We save your cookie choice on this device. ShipDev Studio currently uses no optional analytics or advertising cookies. <a href="/trust/cookies"><u>Storage details</u></a></p>
         <div className="cookie-actions">
           <button ref={primaryChoice} type="button" onClick={() => save("essential")}>Essential only</button>
           <button type="button" className="cookie-allow" onClick={() => save("optional")}>Allow optional cookies</button>

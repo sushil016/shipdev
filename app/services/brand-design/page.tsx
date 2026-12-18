@@ -1,3 +1,4 @@
+import { email as inbox } from "../../contact";
 import type { Metadata } from "next";
 import { Header } from "../../header";
 import { Arrow } from "../../icons";
@@ -5,7 +6,7 @@ import { MotionSurface } from "../../motion";
 import { ScrollMotion } from "../../scroll-motion";
 import { StudioFooter } from "../../studio-footer";
 
-const email = "mailto:contact@shipdev.in?subject=Brand%20design%20inquiry";
+const email = inbox + "?subject=Brand%20design%20inquiry";
 const guide = "/Ship-dev-asset/Shipdev-Brand%20Guidelines.pdf";
 const examples = [
   ["Web", "Digital experiences", "/Ship-dev-asset/Creative%20assests/Social%20Post/Web.png"],
@@ -22,10 +23,10 @@ export const metadata: Metadata = {
 export default function BrandDesignPage() {
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <Header />
+    <div id="top" tabIndex={-1} /><Header home="/" />
     <MotionSurface>
       <ScrollMotion>
-        <main id="main-content" className="brand-service-page">
+        <div className="brand-service-page">
           <section className="brand-service-hero">
             <div className="brand-service-hero-copy" data-reveal>
               <p className="eyebrow">Brand design</p>
@@ -88,9 +89,9 @@ export default function BrandDesignPage() {
             </div>
             <a className="button" href={email}><span>Talk to the studio</span><Arrow /></a>
           </section>
-        </main>
+        </div>
       </ScrollMotion>
     </MotionSurface>
-    <StudioFooter brief={email} call={email} />
+    <StudioFooter home="/" brief={email} call={email} />
   </>;
 }

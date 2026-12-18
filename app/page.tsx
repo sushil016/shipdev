@@ -1,3 +1,4 @@
+import { address, email } from "./contact";
 import type { ReactNode } from "react";
 import { ProcessVisual } from "./process-visual";
 import { StudioTeam } from "./studio-team";
@@ -5,17 +6,17 @@ import { ProjectOverview } from "./project-overview";
 import { StudioFooter } from "./studio-footer";
 import { Header } from "./header";
 import { Arrow } from "./icons";
-import { DisclosureList, MotionSurface, ProjectCard } from "./motion";
+import { DisclosureList, MotionSurface } from "./motion";
 import { ScrollMotion } from "./scroll-motion";
 import { industries, questions, solutions } from "./site-content";
 import { serviceSpecs } from "./service-specs";
-import { clientWork } from "./client-work";
+import { ProjectShowcase } from "./project-showcase";
 import { stages, standards } from "./delivery";
 import { ServiceDirectory } from "./service-directory";
 import { TechMarquee } from "./tech-marquee";
 import { SkaterFeature } from "./skater-feature";
 
-const email = "mailto:contact@shipdev.in";
+
 const call = email + "?subject=Discovery%20call";
 const brief = email + "?subject=Project%20brief&body=What%20we%20want%20to%20build%3A%0A%0AWhat%20we%20have%20today%3A%0A%0ATarget%20timing%3A%0A";
 
@@ -76,26 +77,7 @@ export default function Home() {
         )}</ServiceDirectory>
       </section>
 
-      <section className="section wrap" id="work" tabIndex={-1}>
-        <SectionHeading label="Selected work" title="Client projects" />
-        <div className="featured-work">{clientWork.map(project => (
-          <ProjectCard key={project.id} headingId={project.id}>
-            <div className="project-media media-slot">
-              {/* eslint-disable-next-line @next/next/no-img-element -- Local project previews with a reserved media aspect ratio. */}
-              <img src={project.image} alt={project.alt} width={project.width} height={project.height} loading="lazy" decoding="async" />
-            </div>
-            <div className="project-meta">
-              <span>{project.category}</span>
-              <h3 id={project.id}>{project.title}</h3>
-              <p>{project.description}</p>
-              <div className="project-actions">
-                <a href={project.url} aria-label={`Visit the ${project.title} website`}>Visit website <Arrow /></a>
-                {project.caseStudy && <a href={project.caseStudy}>Read the case study <Arrow /></a>}
-              </div>
-            </div>
-          </ProjectCard>
-        ))}</div>
-      </section>
+      <ProjectShowcase />
 
       <section className="section wrap" id="standards" tabIndex={-1}>
         <SectionHeading label="Enterprise standards" title="The standard your critical systems deserve">
@@ -104,7 +86,7 @@ export default function Home() {
         <div className="standards">{standards.map(group => <article className="service-card" key={group.title}>
           <h3>{group.title}</h3><p>{group.intro}</p><dl>{group.items.map(([title, body]) => <div key={title}><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
         </article>)}</div>
-        <div className="hero-actions"><Action href={call}>Request a discovery call</Action><Action secondary href="#process">How we work</Action></div>
+        <div className="hero-actions"><Action href={call}>Request a discovery call</Action><Action secondary href="/trust">Trust & legal</Action></div>
       </section>
 
       <section className="section" id="process" tabIndex={-1}><div className="wrap">
@@ -142,7 +124,7 @@ export default function Home() {
         <div className="contact-options">{[
           ["Request a discovery call","Arrange a working session to talk through your plans.",call],
           ["Send a project brief","Tell us what you are building, what exists today and your target timing.",brief],
-          ["contact@shipdev.in","For NDAs, procurement and general inquiries.",email],
+          [address,"For NDAs, procurement and general inquiries.",email],
           ["Send a message","A short note, straight to the team.",email + "?subject=Message%20for%20ShipDev%20Studio"],
         ].map(([label, body, href]) => <a key={label} href={href}><h3>{label} <Arrow /></h3><p>{body}</p></a>)}</div>
       </section>

@@ -8,7 +8,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const featured = ["web", "custom-software", "product-brand", "search-growth", "mobile-apps"] as const;
 
-export function Header() {
+export function Header({ home = "" }: { home?: string }) {
   const [menu, setMenu] = useState(false);
   const [services, setServices] = useState(false);
   const header = useRef<HTMLElement>(null);
@@ -49,11 +49,11 @@ export function Header() {
       if (services) { setServices(false); clearHighlight(); serviceToggle.current?.focus(); }
       else if (menu) { close(); toggle.current?.focus(); }
     }}>
-    <div className="wrap header-inner"><Brand />
+    <div className="wrap header-inner"><Brand home={home} />
       <button type="button" className="menu-toggle" ref={toggle} aria-expanded={menu} aria-controls="primary-navigation"
         onClick={() => { setMenu(!menu); setServices(false); }}>{menu ? "Close" : "Menu"}</button>
       <nav id="primary-navigation" data-lenis-prevent aria-label="Main" className="site-nav" data-open={menu}>
-        <a href="#work" onClick={close}>Work</a>
+        <a href={home ? "#work" : "/projects"} onClick={close}>Work</a>
         <div className="service-nav"
           onPointerEnter={(e) => { if (e.pointerType === "mouse" && matchMedia("(min-width: 881px)").matches) setServices(true); }}
           onPointerLeave={() => { if (matchMedia("(min-width: 881px)").matches && !header.current?.querySelector(".mega-panel :focus")) setServices(false); }}
@@ -75,7 +75,7 @@ export function Header() {
             >
               <span ref={glassHighlight} className="mega-glass-highlight" aria-hidden="true" />
               {featured.map((id) => (
-                <a key={id} href={`#service-${id}`} onClick={close}
+                <a key={id} href={`${home}#service-${id}`} onClick={close}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") highlightService(event.currentTarget);
                   }}
@@ -85,7 +85,7 @@ export function Header() {
                   <span>{serviceSpecs[id].copy}</span>
                 </a>
               ))}
-            </div><a className="mega-feature" href="#services" onClick={close}>
+            </div><a className="mega-feature" href={home + "#services"} onClick={close}>
               <strong>View all services <Arrow /></strong>
               <span>Explore software, AI, robotics, design and growth.</span>
               <ServiceDiagram />
@@ -93,9 +93,9 @@ export function Header() {
           </div>
         </div>
         {[["Industries", "industries"], ["Process", "process"], ["About", "about"]].map(([label, id]) =>
-          <a key={id} href={`#${id}`} onClick={close}>{label}</a>)}
-        <a className="mobile-inquiry" href="#contact" onClick={close}>Start a project <Arrow /></a>
-      </nav><div className="header-actions"><ThemeToggle /><a className="button header-cta" href="#contact" onClick={close}><span>Start a project</span> <Arrow /></a></div>
+          <a key={id} href={`${home}#${id}`} onClick={close}>{label}</a>)}
+        <a className="mobile-inquiry" href={home + "#contact"} onClick={close}>Start a project <Arrow /></a>
+      </nav><div className="header-actions"><ThemeToggle /><a className="button header-cta" href={home + "#contact"} onClick={close}><span>Start a project</span> <Arrow /></a></div>
     </div>
   </header>;
 }

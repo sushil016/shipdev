@@ -10,21 +10,6 @@ export function MotionSurface({ children }: { children: ReactNode }) {
   return <LazyMotion features={domAnimation} strict>{children}</LazyMotion>;
 }
 
-export function ProjectCard({ children, headingId }: { children: ReactNode; headingId: string }) {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <m.article
-      className="project"
-      aria-labelledby={headingId}
-      whileHover={reduceMotion ? undefined : { y: -5 }}
-      transition={{ duration: 0.3, ease: easeOut }}
-    >
-      {children}
-    </m.article>
-  );
-}
-
 export function DisclosureList({
   items,
   variant,

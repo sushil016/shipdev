@@ -15,9 +15,9 @@ export function Arrow({ direction = "up-right" }: { direction?: ArrowDirection }
   );
 }
 
-export function Brand() {
+export function Brand({ home = "" }: { home?: string }) {
   return (
-    <a className="brand" href="#top" translate="no" aria-label="ShipDev Studio home">
+    <a className="brand" href={home || "#top"} translate="no" aria-label="ShipDev Studio home">
       {/* Official lockups: light lettering for the dark theme and dark lettering for light. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- Brand lockups are supplied SVG artwork with theme variants. */}
       <img className="brand-lockup brand-lockup-dark" src="/Ship-dev-asset/Final%20Logo/Cropped%20logo/Cropped%20v1-1.svg" alt="" width="343" height="84" />

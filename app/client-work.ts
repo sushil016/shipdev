@@ -1,6 +1,7 @@
 type ClientProject = {
   id: string;
   title: string;
+  sector: "Commerce" | "Education";
   category: string;
   description: string;
   url: string;
@@ -15,8 +16,9 @@ export const clientWork: ClientProject[] = [
   {
     id: "jain-and-iyer",
     title: "Jain & Iyer",
+    sector: "Commerce",
     category: "E-commerce · Web app · Admin dashboard",
-    description: "A storefront for residential societies and individual shoppers, with product browsing and checkout on the customer side and an admin dashboard for orders and deliveries.",
+    description: "Residents can order groceries individually or as a society. The delivery team manages both kinds of orders in one dashboard.",
     url: "https://www.jainandiyer.com/",
     caseStudy: "https://nopci-portfolio.vercel.app/client-work/jain-and-iyer",
     image: "/work/jain-and-iyer.webp",
@@ -25,21 +27,23 @@ export const clientWork: ClientProject[] = [
     alt: "Jain & Iyer customer storefront and checkout on phones beside the desktop admin dashboard",
   },
   {
-    id: "roboroot",
-    title: "RoboRoot",
-    category: "E-commerce · Marketplace",
-    description: "An online marketplace for robotics components, electronics and DIY kits, with custom electronics, PCB fabrication and 3D printing services.",
-    url: "https://roboroot.in/",
-    image: "/work/roboroot.webp",
+    id: "albumo",
+    title: "Albumo",
+    sector: "Commerce",
+    category: "E-commerce · Personalised photo books",
+    description: "A trip to Kolkata or a wedding weekend? Shoppers can browse by place or occasion and turn their photos into a printed book.",
+    url: "https://www.albumo.in/",
+    image: "/work/albumo.webp",
     width: 1440,
     height: 930,
-    alt: "RoboRoot homepage and its robotics and electronics catalog",
+    alt: "Albumo homepage featuring personalised photo books and albums",
   },
   {
     id: "robomaniac",
     title: "Robomaniac",
+    sector: "Education",
     category: "Website · Robotics education",
-    description: "A website where parents and schools can explore robotics, coding and AI classes, school robotics labs and demos.",
+    description: "Parents can see what their kids will build before booking a demo. Schools have a separate route to explore robotics labs.",
     url: "https://robomaniac.in/",
     image: "/work/robomaniac.webp",
     width: 1440,
@@ -47,25 +51,27 @@ export const clientWork: ClientProject[] = [
     alt: "Robomaniac homepage showcasing robotics and coding education",
   },
   {
+    id: "roboroot",
+    title: "RoboRoot",
+    sector: "Commerce",
+    category: "E-commerce · Marketplace",
+    description: "Makers can pick out parts for a prototype, then request custom circuit boards or 3D printing from the same store.",
+    url: "https://roboroot.in/",
+    image: "/work/roboroot.webp",
+    width: 1440,
+    height: 930,
+    alt: "RoboRoot homepage and its robotics and electronics catalog",
+  },
+  {
     id: "vidyam-tutoring",
     title: "Vidyam Tutoring",
+    sector: "Education",
     category: "Website · Online education",
-    description: "A tutoring website where families can explore subjects, compare lesson options and request a demo for one-to-one online learning.",
+    description: "Families can compare subjects and lesson options, then request a demo for one-to-one tutoring.",
     url: "https://www.vidyamtutoring.com/",
     image: "/work/vidyam.webp",
     width: 1440,
     height: 930,
     alt: "Vidyam Tutoring homepage introducing its one-to-one online lessons",
-  },
-  {
-    id: "albumo",
-    title: "Albumo",
-    category: "E-commerce · Personalised photo books",
-    description: "A storefront for personalised travel photo books, wedding albums and everyday memories, with collections organised by destination and occasion.",
-    url: "https://www.albumo.in/",
-    image: "/work/albumo.webp",
-    width: 1440,
-    height: 930,
-    alt: "Albumo homepage featuring personalised photo books and albums",
   },
 ];
